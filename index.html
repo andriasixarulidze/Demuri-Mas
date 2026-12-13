@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ka" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ქრისტიანობა XI ს-ში და დღეს | მინი-კონფერენციის გზამკვლევი</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & Georgian Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans Georgian', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Georgian', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-view {
+            animation: fadeInSlide 0.25s ease-out forwards;
+        }
+        /* Landscape fullscreen helper styles */
+        body.landscape-fullscreen {
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+        }
+        body.landscape-fullscreen #app-shell {
+            width: 100vw !important;
+            max-width: 100vw !important;
+            height: 100vh !important;
+            max-height: 100vh !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            border-width: 0 !important;
+        }
+        /* Smooth desktop zoom support without breaking scrollbars or modals */
+        #app-shell {
+            transform-origin: top center;
+            transition: transform 0.18s ease-out, width 0.18s ease-out, height 0.18s ease-out;
+        }
+        /* Lightbox smooth scale transition */
+        #lightbox-photo-stage {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+        }
+        @media (max-width: 639px) {
+            #desktop-zoom-controls {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-full overflow-hidden flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 pointer-events-none -translate-y-24 opacity-0 w-[90%] max-w-sm">
+        <div class="bg-slate-800/95 backdrop-blur-md border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-medium">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+            <span id="toast-message">ოპერაცია წარმატებით დასრულდა!</span>
+        </div>
+    </div>
+
+    <!-- MOBILE-FIRST APP CONTAINER -->
+    <div id="app-shell" class="w-full max-w-md mx-auto bg-slate-950 flex flex-col h-full sm:h-[92vh] sm:my-auto sm:rounded-[36px] sm:border-8 sm:border-slate-800 sm:shadow-2xl overflow-hidden relative">
+
+        <!-- TOP HEADER -->
+        <header class="bg-slate-900/95 backdrop-blur-md px-3.5 sm:px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-shrink-0 z-20 gap-2">
+            <div class="flex items-center space-x-2 min-w-0">
+                <div class="w-9 h-9 bg-gradient-to-tr from-brand-600 to-emerald-400 rounded-xl flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-brand-500/20 flex-shrink-0">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-sm font-bold tracking-tight text-white leading-none truncate">ქრისტიანობა XI ს-ში და დღეს</h1>
+                    <span id="header-subtitle" class="text-[10px] text-brand-400 font-medium mt-0.5 block truncate">მინი-კონფერენცია და დიალოგი</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                <!-- Desktop Zoom Controls (Zoom Out / Level / Zoom In) -->
+                <div id="desktop-zoom-controls" class="hidden sm:flex items-center bg-slate-800/90 border border-slate-700 rounded-xl p-0.5 space-x-0.5" title="მასშტაბირება (Ctrl/Alt + '+' / '-' / '0')">
+                    <button type="button" onclick="zoomOutDesktop()" id="zoom-out-btn" title="დაპატარავება (-)" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/80 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-out" class="w-3.5 h-3.5 text-brand-400"></i>
+                    </button>
+                    <button type="button" onclick="resetZoomDesktop()" id="zoom-level-btn" title="მასშტაბის აღდგენა 100%-ზე (0)" class="px-1.5 py-1 rounded-lg text-[10px] font-bold text-slate-200 hover:text-brand-400 hover:bg-slate-700/60 transition-colors tabular-nums min-w-[38px] text-center">
+                        100%
+                    </button>
+                    <button type="button" onclick="zoomInDesktop()" id="zoom-in-btn" title="გადიდება (+)" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/80 disabled:opacity-40 disabled:pointer-events-none transition-colors flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-brand-400"></i>
+                    </button>
+                </div>
+
+                <!-- Landscape Fullscreen Toggle Button -->
+                <button type="button" onclick="toggleLandscapeFullscreen()" id="fullscreen-btn" title="ჰორიზონტალური სრული ეკრანი" class="bg-slate-800/90 hover:bg-slate-800 p-2 rounded-xl text-slate-300 hover:text-white border border-slate-700 transition-colors flex items-center justify-center">
+                    <i id="fullscreen-icon" data-lucide="maximize-2" class="w-3.5 h-3.5 text-brand-400"></i>
+                </button>
+
+                <!-- Quick Progress Pill -->
+                <button type="button" onclick="switchTab('stats')" class="bg-slate-800/90 hover:bg-slate-800 px-3 py-1.5 rounded-xl flex items-center space-x-1.5 border border-slate-700 transition-colors">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span id="header-score-badge" class="text-[11px] font-bold text-white">0/20</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN SCROLLABLE VIEWPORT -->
+        <main id="main-viewport" class="flex-grow overflow-y-auto px-4 py-4 space-y-4 pb-24">
+            <!-- Dynamically Rendered Content -->
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 px-2 py-2.5 flex items-center justify-around z-20">
+            <button type="button" onclick="switchTab('groups')" id="nav-groups" class="flex flex-col items-center space-y-1 text-brand-500 transition-colors px-2.5 py-1 rounded-xl bg-brand-500/10">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">ჯგუფები</span>
+            </button>
+            <button type="button" onclick="switchTab('dialogue')" id="nav-dialogue" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded-xl">
+                <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">დიალოგი</span>
+            </button>
+            <button type="button" onclick="switchTab('quiz')" id="nav-quiz" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded-xl relative">
+                <i data-lucide="help-circle" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">ქვიზი (20)</span>
+            </button>
+            <button type="button" onclick="switchTab('stats')" id="nav-stats" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded-xl">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">პროფილი</span>
+            </button>
+        </nav>
+
+        <!-- DETAIL MODAL (For Conference Groups & Dialogue Topics) -->
+        <div id="detail-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-slate-900 w-full max-w-md max-h-[88vh] flex flex-col rounded-t-[28px] sm:rounded-3xl border border-slate-800 shadow-2xl overflow-hidden animate-view">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4 bg-slate-900/95 flex-shrink-0">
+                    <div class="flex items-center space-x-2.5 pr-2">
+                        <div id="modal-icon-box" class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center flex-shrink-0 border border-brand-500/20">
+                            <i data-lucide="landmark" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span id="modal-badge" class="text-[10px] font-semibold text-brand-400 uppercase tracking-wider block">კატეგორია</span>
+                            <h3 class="text-sm font-bold text-white leading-snug" id="modal-title">სათაური</h3>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center flex-shrink-0 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div id="modal-body" class="p-5 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <!-- Dynamic content -->
+                </div>
+
+                <!-- Modal Footer -->
+                <div id="modal-footer" class="p-4 border-t border-slate-800 bg-slate-900/95 flex-shrink-0">
+                    <!-- Dynamic action button -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RESET CONFIRMATION MODAL (Custom UI, no confirm()) -->
+        <div id="reset-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-slate-900 w-full max-w-xs rounded-3xl border border-slate-800 p-5 space-y-4 text-center shadow-2xl animate-view">
+                <div class="w-12 h-12 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto border border-red-500/20">
+                    <i data-lucide="trash-2" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-white">პროგრესის გასუფთავება?</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">წაიშლება მომზადებული ჯგუფების მონიშვნები და ქვიზის საუკეთესო შედეგი.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="closeResetModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition-colors">გაუქმება</button>
+                    <button type="button" onclick="confirmResetProgress()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-xs transition-colors shadow-lg shadow-red-600/20">წაშლა</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FULL-SCREEN PHOTO LIGHTBOX MODAL -->
+    <div id="photo-lightbox-modal" onclick="handleLightboxBackdropClick(event)" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[70] hidden flex flex-col justify-between p-3 sm:p-6 select-none animate-view">
+        <!-- Lightbox Top Bar -->
+        <div class="flex items-center justify-between gap-3 bg-slate-900/80 border border-slate-800/90 rounded-2xl px-3.5 py-2.5 z-10 max-w-4xl w-full mx-auto">
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <span id="lightbox-badge" class="bg-brand-500/15 text-brand-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-brand-500/25 flex-shrink-0">კატეგორია</span>
+                <h3 id="lightbox-title" class="text-xs sm:text-sm font-bold text-white truncate">ფოტოს სათაური</h3>
+            </div>
+
+            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                <!-- Lightbox Zoom Level Controls -->
+                <div class="flex items-center bg-slate-950/90 border border-slate-800 rounded-xl p-0.5 space-x-0.5">
+                    <button type="button" onclick="setLightboxZoom(1)" id="lightbox-zoom-1" class="px-2 py-1 rounded-lg text-[10px] font-bold text-brand-400 bg-brand-500/15 transition-colors">1x</button>
+                    <button type="button" onclick="setLightboxZoom(1.5)" id="lightbox-zoom-1-5" class="px-2 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">1.5x</button>
+                    <button type="button" onclick="setLightboxZoom(2)" id="lightbox-zoom-2" class="px-2 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">2x</button>
+                </div>
+
+                <!-- Close Lightbox Button -->
+                <button type="button" onclick="closePhotoLightbox()" title="დახურვა (Esc)" class="bg-slate-800 hover:bg-red-600/80 text-slate-200 hover:text-white px-2.5 py-1.5 rounded-xl border border-slate-700 transition-colors flex items-center space-x-1 text-xs font-semibold">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">დახურვა</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lightbox Center Photo Stage -->
+        <div class="flex-grow flex items-center justify-center overflow-auto my-3 px-1">
+            <div id="lightbox-photo-stage" class="relative max-w-4xl w-full flex items-center justify-center">
+                <!-- Fallback Visual Card inside Lightbox -->
+                <div id="lightbox-fallback-card" class="hidden w-full max-w-xl rounded-3xl p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950/60 border border-slate-700/80 shadow-2xl space-y-3 text-left">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 bg-slate-950/80 text-brand-400 text-[11px] font-bold px-3 py-1 rounded-full border border-brand-500/25">
+                            <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                            <span>საილუსტრაციო ფოტო</span>
+                        </span>
+                        <span class="text-[11px] text-slate-400">Wikimedia Commons</span>
+                    </div>
+                    <h4 id="lightbox-fallback-title" class="text-base font-extrabold text-white"></h4>
+                    <p id="lightbox-fallback-caption" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Full-Scale Photo Element -->
+                <img
+                    id="lightbox-image"
+                    src=""
+                    alt=""
+                    onload="handleLightboxImageLoad()"
+                    onerror="handleLightboxImageError()"
+                    class="max-h-[72vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl border border-slate-800/80 bg-slate-900"
+                />
+            </div>
+        </div>
+
+        <!-- Lightbox Bottom Caption Bar -->
+        <div class="bg-slate-900/85 border border-slate-800/90 rounded-2xl px-4 py-2.5 z-10 max-w-4xl w-full mx-auto flex items-center justify-between gap-3">
+            <p id="lightbox-caption" class="text-xs text-slate-200 leading-snug line-clamp-2"></p>
+            <span class="text-[10px] text-slate-400 flex-shrink-0 hidden sm:inline">დააჭირე ფონს ან Esc-ს დასახურად</span>
+        </div>
+    </div>
+
+    <!-- APPLICATION DATA & LOGIC -->
+    <script>
+        // ==========================================
+        // 0. WIKIMEDIA COMMONS PHOTO & LIGHTBOX HELPERS
+        // ==========================================
+        function commonsUrl(fileName) {
+            const cleanName = fileName.replace(/^File:/i, '').trim();
+            return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(cleanName)}`;
+        }
+
+        function escapeAttr(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function renderPhotoWithFallback(options) {
+            const {
+                primarySrc,
+                fallbackSrc = '',
+                alt = 'ქრისტიანობა XI ს-ში და დღეს',
+                badgeText = '',
+                captionText = '',
+                iconName = 'landmark',
+                heightClass = 'h-40',
+                roundedClass = 'rounded-2xl'
+            } = options;
+
+            const safeAlt = escapeAttr(alt);
+            const safeBadge = escapeAttr(badgeText);
+            const safeCaption = escapeAttr(captionText);
+            const safePrimarySrc = escapeAttr(primarySrc);
+            const safeFallbackSrc = escapeAttr(fallbackSrc);
+
+            return `
+                <div
+                    role="button"
+                    tabindex="0"
+                    title="სრულ ეკრანზე გადიდება"
+                    data-lightbox-src="${safePrimarySrc}"
+                    data-lightbox-fallback="${safeFallbackSrc}"
+                    data-lightbox-title="${safeAlt}"
+                    data-lightbox-badge="${safeBadge || 'მინი-კონფერენცია'}"
+                    data-lightbox-caption="${safeCaption || safeAlt}"
+                    onclick="openPhotoLightboxFromEl(event, this)"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){openPhotoLightboxFromEl(event, this);}"
+                    class="group relative w-full ${heightClass} ${roundedClass} overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950/60 border border-slate-800 hover:border-brand-500/50 select-none cursor-zoom-in transition-colors"
+                >
+                    <div data-photo-fallback class="absolute inset-0 flex flex-col justify-between p-3.5 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950/50">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1 bg-slate-950/70 text-brand-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-brand-500/20">
+                                <i data-lucide="${iconName}" class="w-3 h-3"></i>
+                                <span>${safeBadge || 'მინი-კონფერენცია'}</span>
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-medium">Wikimedia Commons</span>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-white leading-snug line-clamp-1">${safeAlt}</p>
+                            <p class="text-[10px] text-slate-300/90 leading-snug line-clamp-2">${safeCaption || 'ისტორიული და თანამედროვე საეკლესიო მემკვიდრეობა'}</p>
+                        </div>
+                    </div>
+
+                    <img
+                        src="${safePrimarySrc}"
+                        data-fallback-src="${safeFallbackSrc}"
+                        alt="${safeAlt}"
+                        loading="lazy"
+                        onload="handlePhotoLoad(this)"
+                        onerror="handlePhotoError(this)"
+                        class="relative z-10 w-full h-full object-cover opacity-0 transition-all duration-300 group-hover:scale-[1.02]"
+                    />
+
+                    <div class="relative z-20 pointer-events-none absolute top-2.5 right-2.5 bg-slate-950/75 group-hover:bg-brand-600 text-slate-200 group-hover:text-white p-1.5 rounded-xl border border-white/10 transition-colors shadow-lg">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    </div>
+
+                    <div class="relative z-20 pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent px-3 py-2 flex items-end justify-between gap-2">
+                        <span class="text-[10px] text-slate-200 font-medium line-clamp-1">${safeCaption || safeAlt}</span>
+                        ${badgeText ? `<span class="bg-slate-950/75 backdrop-blur-sm text-brand-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-white/10 flex-shrink-0">${safeBadge}</span>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handlePhotoLoad(imgEl) {
+            try {
+                imgEl.classList.remove('opacity-0');
+                imgEl.classList.add('opacity-100');
+            } catch (err) {}
+        }
+
+        function handlePhotoError(imgEl) {
+            try {
+                const fallbackSrc = imgEl.getAttribute('data-fallback-src');
+                if (fallbackSrc && imgEl.getAttribute('data-tried-secondary') !== 'true') {
+                    imgEl.setAttribute('data-tried-secondary', 'true');
+                    imgEl.src = fallbackSrc;
+                    return;
+                }
+                imgEl.style.display = 'none';
+            } catch (err) {
+                imgEl.style.display = 'none';
+            }
+        }
+
+        let lightboxZoomLevel = 1;
+        let lightboxFallbackSrc = '';
+
+        function isPhotoLightboxOpen() {
+            const modal = document.getElementById('photo-lightbox-modal');
+            return modal && !modal.classList.contains('hidden');
+        }
+
+        function openPhotoLightboxFromEl(event, el) {
+            if (event) event.stopPropagation();
+            if (!el) return;
+            openPhotoLightbox({
+                src: el.getAttribute('data-lightbox-src') || '',
+                fallbackSrc: el.getAttribute('data-lightbox-fallback') || '',
+                title: el.getAttribute('data-lightbox-title') || 'ქრისტიანობა XI ს-ში და დღეს',
+                badge: el.getAttribute('data-lightbox-badge') || 'კონფერენცია',
+                caption: el.getAttribute('data-lightbox-caption') || ''
+            });
+        }
+
+        function openPhotoLightbox(photoData) {
+            const modal = document.getElementById('photo-lightbox-modal');
+            const imgEl = document.getElementById('lightbox-image');
+            const fallbackCard = document.getElementById('lightbox-fallback-card');
+            const titleEl = document.getElementById('lightbox-title');
+            const badgeEl = document.getElementById('lightbox-badge');
+            const captionEl = document.getElementById('lightbox-caption');
+            const fbTitleEl = document.getElementById('lightbox-fallback-title');
+            const fbCaptionEl = document.getElementById('lightbox-fallback-caption');
+
+            if (!modal || !imgEl) return;
+
+            const title = photoData.title || 'ქრისტიანობა XI ს-ში და დღეს';
+            const badge = photoData.badge || 'კონფერენცია';
+            const caption = photoData.caption || title;
+
+            lightboxFallbackSrc = photoData.fallbackSrc || '';
+            titleEl.textContent = title;
+            badgeEl.textContent = badge;
+            captionEl.textContent = caption;
+            if (fbTitleEl) fbTitleEl.textContent = title;
+            if (fbCaptionEl) fbCaptionEl.textContent = caption;
+
+            setLightboxZoom(1);
+            if (fallbackCard) fallbackCard.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+            imgEl.removeAttribute('data-tried-secondary');
+            imgEl.alt = title;
+            imgEl.src = photoData.src || '';
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function handleLightboxImageLoad() {
+            const imgEl = document.getElementById('lightbox-image');
+            const fallbackCard = document.getElementById('lightbox-fallback-card');
+            if (imgEl) imgEl.classList.remove('hidden');
+            if (fallbackCard) fallbackCard.classList.add('hidden');
+        }
+
+        function handleLightboxImageError() {
+            const imgEl = document.getElementById('lightbox-image');
+            const fallbackCard = document.getElementById('lightbox-fallback-card');
+            if (imgEl && lightboxFallbackSrc && imgEl.getAttribute('data-tried-secondary') !== 'true') {
+                imgEl.setAttribute('data-tried-secondary', 'true');
+                imgEl.src = lightboxFallbackSrc;
+                return;
+            }
+            if (imgEl) imgEl.classList.add('hidden');
+            if (fallbackCard) {
+                fallbackCard.classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function setLightboxZoom(level) {
+            lightboxZoomLevel = level;
+            const stage = document.getElementById('lightbox-photo-stage');
+            if (stage) stage.style.transform = `scale(${level})`;
+
+            const levels = [
+                { val: 1, id: 'lightbox-zoom-1' },
+                { val: 1.5, id: 'lightbox-zoom-1-5' },
+                { val: 2, id: 'lightbox-zoom-2' }
+            ];
+
+            levels.forEach(item => {
+                const btn = document.getElementById(item.id);
+                if (!btn) return;
+                if (item.val === level) {
+                    btn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold text-brand-400 bg-brand-500/15 transition-colors';
+                } else {
+                    btn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors';
+                }
+            });
+        }
+
+        function closePhotoLightbox() {
+            const modal = document.getElementById('photo-lightbox-modal');
+            const imgEl = document.getElementById('lightbox-image');
+            if (modal) modal.classList.add('hidden');
+            if (imgEl) imgEl.src = '';
+            setLightboxZoom(1);
+        }
+
+        function handleLightboxBackdropClick(event) {
+            if (event.target && event.target.id === 'photo-lightbox-modal') {
+                closePhotoLightbox();
+            }
+        }
+
+        // ==========================================
+        // 1. MINI-CONFERENCE GROUPS DATA (WITH PHOTOS)
+        // ==========================================
+        const conferenceGroupsData = [
+            {
+                id: 'group-1-rome',
+                groupLabel: '1-ლი ჯგუფი',
+                category: 'რომის ეკლესია',
+                title: 'რომის ეკლესია XI ს-სა და დღევანდელ ეპოქაში',
+                subtitle: 'გრიგორიანული რეფორმები, 1054 წლის განხეთქილება და თანამედროვე კათოლიკური ეკლესია',
+                icon: 'landmark',
+                photoUrl: commonsUrl("File:St._Peter's_Basilica.jpg"),
+                photoFallback: commonsUrl('File:Svetitskhoveli_Cathedral_Mtskheta.jpg'),
+                photoCaption: 'წმინდა პეტრეს ბაზილიკა (ვატიკანი) — რომის კათოლიკური ეკლესიის ცენტრი',
+                summary: 'XI საუკუნეში რომის ეკლესიაში განმტკიცდა პაპის ცენტრალიზებული ავტორიტეტისა და გრიგორიანული რეფორმების იდეა, რამაც 1054 წელს აღმოსავლეთ-დასავლეთის დიდი განხეთქილების კულმინაციას შეუწყო ხელი. დღეს რომის კათოლიკური ეკლესია ვატიკანის ცენტრით მსოფლიოში ერთ-ერთი უმსხვილესი ქრისტიანული კონფესიაა, რომელიც აქტიურად მონაწილეობს ეკუმენურ დიალოგში, განათლებასა და ჰუმანიტარულ საქმიანობაში.',
+                xiCenturyHighlights: [
+                    'გრიგორიანული რეფორმები XI საუკუნეში: ბრძოლა სიმონიისა და საერო ჩარევის წინააღმდეგ და რომის პაპის პრიმატის განმტკიცება.',
+                    '1054 წლის დიდი განხეთქილება: დოგმატური („ფილიოკვე“), ლიტურგიკული და იურისდიქციული უთანხმოებების გამწვავება კონსტანტინოპოლთან.',
+                    'ლათინური ტრადიცია და რომის კათედრის გავლენა დასავლეთ ევროპის კულტურულ-საზოგადოებრივ ცხოვრებაზე.'
+                ],
+                modernHighlights: [
+                    'დღევანდელი რომის კათოლიკური ეკლესია ვატიკანის ცენტრით — ცენტრალიზებული სტრუქტურითა და პაპის ხელმძღვანელობით.',
+                    'მრავალრიცხოვანი მრევლი მთელ მსოფლიოში, ქველმოქმედება, ჰუმანიტარული საქმიანობა და მშვიდობის დიპლომატია.',
+                    'ეკუმენური და რელიგიათაშორისი დიალოგი მართლმადიდებელ და სხვა კონფესიებთან.'
+                ],
+                fullText: `XI საუკუნე რომის ეკლესიისთვის გარდამტეხი ეტაპი იყო. ამ პერიოდში განხორციელდა გრიგორიანული რეფორმები და გაძლიერდა რომის პაპის უზენაესობის იდეა, რამაც 1054 წელს აღმოსავლეთისა და დასავლეთის ეკლესიების ურთიერთობაში დიდი განხეთქილების სახით იჩინა თავი.\n\nდღევანდელ ეპოქაში რომის კათოლიკური ეკლესია ვატიკანის ცენტრით აერთიანებს ასობით მილიონ მორწმუნეს სხვადასხვა ქვეყანაში. თანამედროვე ეტაპზე მნიშვნელოვანი ადგილი ეთმობა სოციალურ-ჰუმანიტარულ საქმიანობას, ახალგაზრდების განათლებას, რელიგიათაშორის დიალოგსა და საერთო ქრისტიანული ფასეულობების გარშემო თანამშრომლობას.`
+            },
+            {
+                id: 'group-2-byzantium',
+                groupLabel: 'მე-2 ჯგუფი',
+                category: 'ბიზანტიის / საბერძნეთის ეკლესია',
+                title: 'ბიზანტიის (საბერძნეთის) ეკლესია XI ს-სა და დღეს',
+                subtitle: 'კონსტანტინოპოლის საპატრიარქო, ბიზანტიური მემკვიდრეობა და თანამედროვე საბერძნეთი',
+                icon: 'crown',
+                photoUrl: commonsUrl('File:Hagia_Sophia_-_Interior_with_the_main_dome.jpg'),
+                photoFallback: commonsUrl('File:Hagia_Sophia_Interior_Dome.jpg'),
+                photoCaption: 'აია სოფიას გუმბათი — ბიზანტიური საეკლესიო ტრადიციის სიმბოლო',
+                summary: 'XI საუკუნეში ბიზანტიის იმპერიისა და კონსტანტინოპოლის საპატრიარქოს ეკლესია აღმოსავლეთ ქრისტიანობის უმნიშვნელოვანეს ცენტრად რჩებოდა, სადაც ღრმა ღვთისმსახურება, ჰიმნოგრაფია, ხატწერა და სინოდური წყობა ვითარდებოდა. დღეს ბიზანტიურ ტრადიციას აგრძელებენ მსოფლიო საპატრიარქო და საბერძნეთის ავტოკეფალური მართლმადიდებელი ეკლესია.',
+                xiCenturyHighlights: [
+                    'კონსტანტინოპოლის პატრიარქის ავტორიტეტი და სინოდური წყობის ტრადიცია აღმოსავლეთ ქრისტიანობაში.',
+                    'ბერძნული ენა, ბიზანტიური ღვთისმსახურება, ხატწერა და სამონასტრო ცხოვრება (მათ შორის ათონის მთის გავლენა).',
+                    '1054 წლის განხეთქილების კონტექსტში აღმოსავლური საეკლესიო წესრიგისა და სწავლების დაცვა.'
+                ],
+                modernHighlights: [
+                    'საბერძნეთის ეკლესია დღეს დამოუკიდებელი (ავტოკეფალური) მართლმადიდებელი ეკლესიაა მჭიდრო ისტორიულ-კულტურული კავშირით მსოფლიო საპატრიარქოსთან.',
+                    'ბიზანტიური ლიტურგიკული ტრადიციების, საგალობლებისა და ხატწერის მემკვიდრეობის შენარჩუნება.',
+                    'მნიშვნელოვანი როლი თანამედროვე საბერძნეთის კულტურულ, საგანმანათლებლო და სოციალურ ცხოვრებაში.'
+                ],
+                fullText: `XI საუკუნეში ბიზანტიის ეკლესია წარმოადგენდა აღმოსავლეთ ქრისტიანული სამყაროს მძლავრ სულიერ, ლიტურგიკულ და კულტურულ ცენტრს. კონსტანტინოპოლის საპატრიარქო განსაზღვრავდა აღმოსავლური საეკლესიო ტრადიციის მრავალ ასპექტს, ხოლო სინოდური წყობა და ხატწერის კანონი მთელ რეგიონზე ახდენდა გავლენას.\n\nდღეს ბიზანტიური ეკლესიის ისტორიულ-კულტურულ მემკვიდრეობას ატარებენ მსოფლიო (კონსტანტინოპოლის) საპატრიარქო და საბერძნეთის ავტოკეფალური მართლმადიდებელი ეკლესია. დღევანდელ საბერძნეთში ეკლესია მჭიდროდ არის დაკავშირებული ეროვნულ კულტურასთან, სოციალურ მსახურებასა და თანამედროვე დიალოგთან.`
+            },
+            {
+                id: 'group-3-georgia',
+                groupLabel: 'მე-3 ჯგუფი',
+                category: 'საქართველოს ეკლესია',
+                title: 'საქართველოს ეკლესია: ისტორია, დღევანდელობა და ურთიერთობები',
+                subtitle: 'XI ს. გაერთიანებული სამეფო, ავტოკეფალია და დამოკიდებულება რომისა და სხვა კონფესიებისადმი',
+                icon: 'church',
+                photoUrl: commonsUrl('File:Svetitskhoveli_Cathedral_Mtskheta.jpg'),
+                photoFallback: commonsUrl('File:Bagrati_Cathedral.jpg'),
+                photoCaption: 'სვეტიცხოვლის საკათედრო ტაძარი — ქართული საეკლესიო ისტორიის სიმბოლო',
+                summary: 'XI საუკუნეში საქართველოს ეკლესია გაერთიანებული ქართული სახელმწიფოს ერთ-ერთ მთავარ სულიერ და კულტურულ საყრდენს წარმოადგენდა. დღეს საქართველოს მართლმადიდებელი ეკლესია მოქმედებს ავტოკეფალური სტატუსით და ინარჩუნებს მრავალმხრივ ურთიერთობებს — როგორც ისტორიულ-კულტურულ კონტაქტებს რომის ეკლესიასთან, ისე თანაცხოვრებასა და დიალოგს სხვადასხვა კონფესიასთან.',
+                xiCenturyHighlights: [
+                    'XI საუკუნე — საქართველოს გაერთიანებისა და დიდი კათედრალების (სვეტიცხოველი, ბაგრატი, ალავერდი, სამთავისი) აგების ხანა.',
+                    'ავტოკეფალიის ისტორიული ტრადიცია, ქართული საეკლესიო მწერლობისა და მთარგმნელობითი მოღვაწეობის განვითარება.',
+                    'კულტურული და სულიერი კავშირები ბიზანტიურ სამყაროსთან, აღმოსავლეთის სავანეებთან და დასავლეთთან.'
+                ],
+                modernHighlights: [
+                    'დღევანდელობა: ავტოკეფალური საეკლესიო სტატუსი, ეპარქიების მართვა, სულიერი, საგანმანათლებლო და საქველმოქმედო საქმიანობა.',
+                    'დამოკიდებულება რომის ეკლესიასთან: ისტორიული კავშირებიდან თანამედროვე კულტურულ და ეკუმენურ დიალოგამდე.',
+                    'დამოკიდებულება სხვა კონფესიებისადმი: მრავალრელიგიურ სივრცეში ურთიერთპატივისცემის, შემწყნარებლობისა და მშვიდობიანი თანაცხოვრების მნიშვნელობა.'
+                ],
+                fullText: `საქართველოს ეკლესიის ისტორია XI საუკუნეში მჭიდროდ არის დაკავშირებული ერთიანი ქართული სახელმწიფოს განმტკიცებასთან. ამ ხანაში აიგო გამორჩეული საკათედრო ტაძრები, განმტკიცდა ავტოკეფალიის ტრადიცია და განვითარდა ქართული ქრისტიანული კულტურა.\n\nდღევანდელობაში საქართველოს ეკლესია მნიშვნელოვანი სულიერი და ისტორიულ-კულტურული ინსტიტუტია. მის ურთიერთობებში რომის ეკლესიასთან და სხვადასხვა კონფესიასთან ერთდროულად იკვეთება საკუთარი ტრადიციის ერთგულება და დიალოგის, კულტურული თანამშრომლობისა და ტოლერანტობის საკითხები.`
+            },
+            {
+                id: 'group-4-extra',
+                groupLabel: 'დამატებითი ჯგუფი',
+                category: 'სხვა მართლმადიდებელი ეკლესიები',
+                title: 'სხვა მართლმადიდებელი ეკლესიები: ერთობა და მრავალფეროვნება',
+                subtitle: 'ავტოკეფალური ეკლესიების ქსელი, ადგილობრივი ენა, ტრადიციები და საერთო საფუძველი',
+                icon: 'globe',
+                photoUrl: commonsUrl('File:St._Nicholas_Greek_Orthodox_Church,_Tacoma,_Washington_-_dome_03.jpg'),
+                photoFallback: commonsUrl('File:Gelati_monastery.jpg'),
+                photoCaption: 'მართლმადიდებლური გუმბათოვანი ხატწერისა და ტრადიციის მრავალფეროვნება',
+                summary: 'მართლმადიდებელი ქრისტიანობა აერთიანებს მრავალ ავტოკეფალურ ეკლესიას სხვადასხვა რეგიონში. მათ საერთო დოგმატურ და ლიტურგიკულ საფუძველთან ერთად გააჩნიათ საკუთარი ისტორიული გამოცდილება, ადგილობრივი ენა, საეკლესიო კალენდრის ან კულტურული ტრადიციების თავისებურებები.',
+                xiCenturyHighlights: [
+                    'XI საუკუნეში მართლმადიდებლური სივრცის გავრცელება და ადგილობრივ კულტურებთან მისი ინტეგრაცია.',
+                    'ღვთისმსახურებისა და მწიგნობრობის განვითარება სხვადასხვა ადგილობრივ ენაზე.'
+                ],
+                modernHighlights: [
+                    'ავტოკეფალური მართლმადიდებელი ეკლესიების ქსელი და მრავალფეროვნება თანამედროვე მსოფლიოში.',
+                    'ადგილობრივი ენის, ხუროთმოძღვრებისა და საეკლესიო კულტურის თავისებურებები.',
+                    'თანამედროვე გამოწვევები: ახალგაზრდებთან კომუნიკაცია, სოციალური მსახურება და ეკლესიათაშორისი დიალოგი.'
+                ],
+                fullText: `დამატებითი ჯგუფის კვლევა კონფერენციას აძლევს ფართო ხედვას: გვიჩვენებს, რომ მართლმადიდებლობა მოიცავს მრავალ ავტოკეფალურ ეკლესიას თავისი ისტორიული გზით, ადგილობრივი ენითა და კულტურული ფორმებით.\n\nსხვა მართლმადიდებელი ეკლესიების გაცნობა გვეხმარება დავინახოთ როგორც საერთო სარწმუნოებრივი საფუძველი, ისე რეგიონული და ისტორიული განსხვავებები.`
+            }
+        ];
+
+        // ==========================================
+        // 2. DIALOGUE & RELIGIOUS TOLERANCE DATA (WITH PHOTOS)
+        // ==========================================
+        const dialogueTopicsData = [
+            {
+                id: 'dialogue-attitude',
+                tag: 'დისკუსიის თემა I',
+                title: 'რა დამოკიდებულება უნდა ჰქონდეთ სხვადასხვა აღმსარებლობის ადამიანებს ერთმანეთის მიმართ?',
+                icon: 'heart-handshake',
+                photoUrl: commonsUrl('File:Bagrati_Cathedral.jpg'),
+                photoFallback: commonsUrl("File:St._Peter's_Basilica.jpg"),
+                photoCaption: 'ბაგრატის ტაძარი — კულტურული მემკვიდრეობა და ურთიერთპატივისცემის სივრცე',
+                keyArguments: [
+                    'ადამიანის ღირსების პატივისცემა: რწმენისა და აღმსარებლობის განსხვავება არ ამცირებს ადამიანის ღირსებას, უფლებებსა და მოქალაქეობრივ თანასწორობას.',
+                    'სინდისისა და რწმენის თავისუფლება: თითოეულ ადამიანს აქვს საკუთარი მრწამსის ქონისა და მისი მშვიდობიანი გამოხატვის უფლება.',
+                    'დიალოგი და მშვიდობიანი თანაცხოვრება: ურთიერთმოსმენა და გაგება ამცირებს სტერეოტიპებსა და უნდობლობას და აძლიერებს საზოგადოებრივ მშვიდობას.'
+                ],
+                discussionPrompts: [
+                    'როგორ შეგვიძლია ყოველდღიურ ცხოვრებაში გამოვხატოთ პატივისცემა განსხვავებული აღმსარებლობის ადამიანის მიმართ?',
+                    'რატომ არ ნიშნავს შემწყნარებლობა საკუთარი შეხედულებების უარყოფას?'
+                ]
+            },
+            {
+                id: 'dialogue-politics',
+                tag: 'დისკუსიის თემა II',
+                title: 'რატომ არის დაუშვებელი რელიგიური შუღლის გაღვივება პოლიტიკოსების მხრიდან?',
+                icon: 'shield-alert',
+                photoUrl: commonsUrl('File:Gelati_monastery.jpg'),
+                photoFallback: commonsUrl('File:Hagia_Sophia_-_Interior_with_the_main_dome.jpg'),
+                photoCaption: 'გელათის სამონასტრო კომპლექსი — განათლებისა და კრიტიკული აზროვნების ტრადიცია',
+                keyArguments: [
+                    'საზოგადოების გახლეჩის საფრთხე: რელიგიური თემის პოლიტიკურ იარაღად გამოყენება ქმნის „ჩვენ და ისინი“ დაპირისპირებას და ასუსტებს სამოქალაქო ერთიანობას.',
+                    'კანონის უზენაესობისა და თანასწორობის დაზიანება: რელიგიური ნიშნით დაყოფა ხელს უშლის სამართლიანობას, კანონის წინაშე თანასწორობასა და მშვიდობიან თანაცხოვრებას.',
+                    'სიტყვის პასუხისმგებლობა და კრიტიკული აზროვნება: პოლიტიკოსების განცხადებებს დიდი გავლენა აქვს საზოგადოებრივ განწყობებზე, ამიტომ მოქალაქეებს სჭირდებათ კრიტიკული აზროვნება, რათა არ აჰყვნენ მანიპულაციას.'
+                ],
+                discussionPrompts: [
+                    'რა მიზანს ემსახურება ხოლმე რელიგიური გრძნობებით მანიპულირება პოლიტიკურ კონტექსტში?',
+                    'როგორ ეხმარება კრიტიკული აზროვნება მოქალაქეს, ამოიცნოს და არ აჰყვეს შუღლის გამღვივებელ გზავნილებს?'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. 20-QUESTION QUIZ DATABASE
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: "რომელი მოვლენით არის გამორჩეული 1054 წელი ქრისტიანობის ისტორიაში?",
+                options: ["მილანის ედიქტის გამოცემით", "რომისა და კონსტანტინოპოლის ეკლესიების დიდი განხეთქილებით", "ქრისტიანობის სახელმწიფო რელიგიად გამოცხადებით", "საეკლესიო კალენდრის შექმნით"],
+                correct: 1,
+                explanation: "1054 წელს მოხდა დიდი განხეთქილება (სქიზმა) რომისა და კონსტანტინოპოლის საეკლესიო ცენტრებს შორის დაგროვილი უთანხმოებების გამო."
+            },
+            {
+                q: "რა ტენდენცია გაძლიერდა რომის ეკლესიაში XI საუკუნეში?",
+                options: ["გრიგორიანული რეფორმები და პაპის პრიმატის განმტკიცება", "მონასტრების სრული გაუქმება", "ლათინური ენის აკრძალვა", "საერო ხელისუფლებასთან სრული შერწყმა"],
+                correct: 0,
+                explanation: "XI საუკუნეში რომის ეკლესიაში განხორციელდა გრიგორიანული რეფორმები და გაძლიერდა პაპის ცენტრალური ავტორიტეტის განმტკიცების იდეა."
+            },
+            {
+                q: "რომელი ტრადიცია უკავშირდება ისტორიულად რომის ეკლესიას?",
+                options: ["ლათინური საეკლესიო ტრადიცია", "კოპტური ტრადიცია", "სომხური ტრადიცია", "ეთიოპიური ტრადიცია"],
+                correct: 0,
+                explanation: "რომის ეკლესია დასავლეთ ქრისტიანულ სივრცეში ლათინურ ტრადიციასა და რომის საეპისკოპოსო კათედრას უკავშირდება."
+            },
+            {
+                q: "რით ხასიათდება დღევანდელი რომის კათოლიკური ეკლესია?",
+                options: ["ვატიკანის ცენტრით, პაპის ხელმძღვანელობით, ჰუმანიტარული საქმიანობითა და ეკუმენური დიალოგით", "მხოლოდ ერთი რეგიონის ადგილობრივი ეპარქიით", "საეკლესიო სტრუქტურის არარსებობით", "მხოლოდ ისტორიული ძეგლების დაცვით"],
+                correct: 0,
+                explanation: "დღეს რომის კათოლიკური ეკლესია მსოფლიოში ერთ-ერთი უმსხვილესი კონფესიაა, ვატიკანის ცენტრითა და პაპის ხელმძღვანელობით."
+            },
+            {
+                q: "რა როლს ასრულებდა XI საუკუნეში კონსტანტინოპოლის საპატრიარქო?",
+                options: ["აღმოსავლეთ ქრისტიანობის უმნიშვნელოვანეს ცენტრს", "მხოლოდ საბაჟო სადგურს", "დასავლეთ ევროპის მთავარ ადმინისტრაციას", "არასამთავრობო გაერთიანებას"],
+                correct: 0,
+                explanation: "XI საუკუნეში კონსტანტინოპოლის საპატრიარქო და ბიზანტიის ეკლესია აღმოსავლეთ ქრისტიანობის მთავარ სულიერ და კულტურულ ცენტრად რჩებოდა."
+            },
+            {
+                q: "რომელ ტრადიციებს ინარჩუნებს დღეს საბერძნეთის ეკლესია?",
+                options: ["ბიზანტიურ ლიტურგიკულ, საგალობელ და ხატწერის ტრადიციებს", "მხოლოდ უძველეს წარმართულ რიტუალებს", "სამონასტრო ცხოვრების სრულ უარყოფას", "მხოლოდ სამოქალაქო ცერემონიებს"],
+                correct: 0,
+                explanation: "საბერძნეთის ეკლესია აგრძელებს ბიზანტიურ ლიტურგიკულ, მუსიკალურ და ხატწერის ტრადიციებს."
+            },
+            {
+                q: "როგორია დღეს საბერძნეთის ეკლესიის სტატუსი?",
+                options: ["დამოუკიდებელი (ავტოკეფალური) მართლმადიდებელი ეკლესია", "რომის პაპის უშუალო დაქვემდებარებაში მყოფი სტრუქტურა", "სასწავლო ინსტიტუტი", "საერთაშორისო ბანკი"],
+                correct: 0,
+                explanation: "საბერძნეთის ეკლესია ავტოკეფალური მართლმადიდებელი ეკლესიაა, რომელიც მჭიდრო ისტორიულ-კულტურულ კავშირშია მსოფლიო საპატრიარქოსთან."
+            },
+            {
+                q: "რასთან იყო მჭიდროდ დაკავშირებული საქართველოს ეკლესია XI საუკუნეში?",
+                options: ["ერთიანი ქართული სახელმწიფოს განმტკიცებასა და კულტურულ აღმავლობასთან", "დამწერლობისა და ხუროთმოძღვრების შეწყვეტასთან", "სრულ იზოლაციასთან", "მხოლოდ საფინანსო საქმიანობასთან"],
+                correct: 0,
+                explanation: "XI საუკუნეში საქართველოს ეკლესია გაერთიანებული სამეფოს ერთ-ერთ მთავარ სულიერ და კულტურულ საყრდენს წარმოადგენდა."
+            },
+            {
+                q: "რომელი ტაძრები უკავშირდება XI საუკუნის საქართველოს ხუროთმოძღვრულ აღმავლობას?",
+                options: ["სვეტიცხოველი, ბაგრატის ტაძარი, ალავერდი, სამთავრო და სამთავისი", "მხოლოდ თანამედროვე სამლოცველოები", "რომაული აკვედუკები", "გოთური კათედრალები"],
+                correct: 0,
+                explanation: "XI საუკუნეს უკავშირდება სვეტიცხოვლის, ბაგრატის ტაძრის, ალავერდის, სამთავროსა და სამთავისის მშენებლობა."
+            },
+            {
+                q: "რას ნიშნავს ეკლესიის ავტოკეფალია?",
+                options: ["შიდა თვითმმართველობასა და დამოუკიდებელ საეკლესიო ხელმძღვანელობას", "სახელმწიფო საზღვრების გაუქმებას", "მხოლოდ ერთი ტაძრის არსებობას", "საეკლესიო კრებების აკრძალვას"],
+                correct: 0,
+                explanation: "ავტოკეფალია ნიშნავს ეკლესიის დამოუკიდებლობასა და თვითმმართველობას."
+            },
+            {
+                q: "რას შეისწავლის დამატებითი ჯგუფი „სხვა მართლმადიდებელი ეკლესიების“ თემაზე?",
+                options: ["ავტოკეფალური მართლმადიდებელი ეკლესიების ქსელს, ადგილობრივ ენას, ტრადიციებსა და საერთო საფუძველს", "მხოლოდ ციფრულ ბაზებს", "მხოლოდ ერთი სოფლის ისტორიას", "საზღვაო ნავიგაციას"],
+                correct: 0,
+                explanation: "დამატებითი ჯგუფი სწავლობს სხვა ავტოკეფალური მართლმადიდებელი ეკლესიების მრავალფეროვნებას, ადგილობრივ ენასა და საერთო სარწმუნოებრივ საფუძველს."
+            },
+            {
+                q: "რა აერთიანებს სხვადასხვა ადგილობრივ მართლმადიდებელ ეკლესიას?",
+                options: ["საერთო მართლმადიდებლური სწავლებისა და ტრადიციის საფუძველი", "ერთი და იგივე ენა ყველა ქვეყანაში", "საერთო სახელმწიფო ბიუჯეტი", "ერთი პოლიტიკური პარტია"],
+                correct: 0,
+                explanation: "ადგილობრივ მართლმადიდებელ ეკლესიებს აერთიანებს საერთო დოგმატური და ლიტურგიკული საფუძველი, ხოლო განასხვავებს ადგილობრივი ისტორია, ენა და ტრადიციები."
+            },
+            {
+                q: "რა უნდა იყოს მთავარი პრინციპი სხვადასხვა აღმსარებლობის ადამიანებს შორის ურთიერთობაში?",
+                options: ["ადამიანის ღირსების პატივისცემა, სინდისის თავისუფლება და მშვიდობიანი თანაცხოვრება", "მიუღებლობა და კონფლიქტი", "სხვათა უფლებების უგულებელყოფა", "დიალოგზე უარი"],
+                correct: 0,
+                explanation: "სხვადასხვა აღმსარებლობის ადამიანებს შორის ურთიერთობა უნდა ეფუძნებოდეს ურთიერთპატივისცემას, ღირსებასა და მშვიდობიან თანაცხოვრებას."
+            },
+            {
+                q: "ნიშნავს თუ არა რელიგიური შემწყნარებლობა საკუთარი მრწამსის უარყოფას?",
+                options: ["არა — შემწყნარებლობა სხვისი რწმენისა და უფლების პატივისცემაა", "დიახ — სრულ უარყოფას ნიშნავს", "მხოლოდ კანონის მოთხოვნას ნიშნავს", "მხოლოდ საჯარო გამოსვლებში გამოიყენება"],
+                correct: 0,
+                explanation: "შემწყნარებლობა ნიშნავს სხვისი სინდისისა და რწმენის თავისუფლების პატივისცემას საკუთარი შეხედულებების დაკარგვის გარეშე."
+            },
+            {
+                q: "რატომ არის დაუშვებელი რელიგიური შუღლის გაღვივება პოლიტიკოსების მხრიდან?",
+                options: ["იმიტომ, რომ ხლეჩს საზოგადოებას, აზიანებს კანონის უზენაესობას და ზრდის დაპირისპირების რისკს", "იმიტომ, რომ ზრდის ეკონომიკურ ზრდას", "იმიტომ, რომ ამარტივებს კანონმდებლობას", "იმიტომ, რომ არავის აინტერესებს"],
+                correct: 0,
+                explanation: "პოლიტიკოსების მხრიდან რელიგიური შუღლის გაღვივება საშიშია, რადგან იწვევს საზოგადოების გახლეჩას, აზიანებს კანონის უზენაესობას და წარმოშობს კონფლიქტებს."
+            },
+            {
+                q: "რა როლი აქვს კრიტიკულ აზროვნებას რელიგიური შუღლის გაღვივების პრევენციაში?",
+                options: ["ეხმარება მოქალაქეს, ამოიცნოს პოლიტიკური მანიპულაცია და არ აჰყვეს შუღლის გამღვივებელ გზავნილებს", "ზრდის სტერეოტიპებს", "კრძალავს კითხვების დასმას", "ამცირებს სამოქალაქო პასუხისმგებლობას"],
+                correct: 0,
+                explanation: "კრიტიკული აზროვნება საშუალებას გვაძლევს გავაანალიზოთ საჯარო გზავნილები და არ გავხდეთ მანიპულაციის მსხვერპლი."
+            },
+            {
+                q: "რა როლი აქვს დიალოგს მრავალფეროვან საზოგადოებაში?",
+                options: ["ამცირებს სტერეოტიპებს და ხელს უწყობს ურთიერთგაგებას", "ზრდის იზოლაციას", "ანაცვლებს კანონს", "კრძალავს განსხვავებულ აზრს"],
+                correct: 0,
+                explanation: "გულწრფელი დიალოგი და ურთიერთმოსმენა ეხმარება ადამიანებს სტერეოტიპების გადალახვასა და მშვიდობიან თანაცხოვრებაში."
+            },
+            {
+                q: "რატომ არის მნიშვნელოვანი სინდისისა და რწმენის თავისუფლების პატივისცემა?",
+                options: ["იმიტომ, რომ ეს ადამიანის ძირითადი უფლება და თავისუფალი საზოგადოების საფუძველია", "იმიტომ, რომ მხოლოდ ერთ ჯგუფს ეხება", "იმიტომ, რომ კულტურას აუქმებს", "იმიტომ, რომ ისტორიას ცვლის"],
+                correct: 0,
+                explanation: "სინდისისა და რწმენის თავისუფლება თითოეული ადამიანის ღირსებასა და უფლებებს უკავშირდება."
+            },
+            {
+                q: "როგორ ეხმარება მინი-კონფერენციის ფორმატი მოსწავლეებს?",
+                options: ["კვლევის, არგუმენტირებული პრეზენტაციისა და კონსტრუქციული დიალოგის უნარების განვითარებაში", "მხოლოდ ტექსტის ზეპირად დამახსოვრებაში", "დისკუსიის თავიდან აცილებაში", "მხოლოდ ერთი თემის იგნორირებაში"],
+                correct: 0,
+                explanation: "მინი-კონფერენცია და შემდგომი დიალოგი მოსწავლეებს ეხმარება ინფორმაციის გაანალიზებასა და ურთიერთპატივისცემით მსჯელობაში."
+            },
+            {
+                q: "რა არის მთავარი მიზანი თემისა „ქრისტიანობა XI ს-ში და დღეს“?",
+                options: ["ისტორიული პროცესებისა და თანამედროვე გამოწვევების გააზრება და შემწყნარებლობის კულტურის განმტკიცება", "მხოლოდ თარიღების ჩამოთვლა", "სხვა კონფესიების უგულებელყოფა", "დისკუსიის შეზღუდვა"],
+                correct: 0,
+                explanation: "თემა გვაძლევს საშუალებას გავიაზროთ როგორც XI საუკუნის ისტორიული კონტექსტი, ისე დღევანდელი ურთიერთობები და შემწყნარებლობის მნიშვნელობა."
+            }
+        ];
+
+        // ==========================================
+        // 4. APPLICATION STATE & STORAGE
+        // ==========================================
+        let currentTab = 'groups'; // 'groups', 'dialogue', 'quiz', 'stats'
+        let expandedGroupId = 'group-1-rome';
+        let expandedDialogueId = 'dialogue-attitude';
+
+        // Quiz State
+        let quizIndex = 0;
+        let quizScore = 0;
+        let selectedOptionIndex = null;
+        let isQuizFinished = false;
+
+        // Persistent User Progress (LocalStorage)
+        let preparedGroups = JSON.parse(localStorage.getItem('chr_xi_prepared_groups')) || [];
+        let bestQuizScore = parseInt(localStorage.getItem('chr_xi_best_score')) || 0;
+        let quizzesCompletedCount = parseInt(localStorage.getItem('chr_xi_quizzes_done')) || 0;
+        let desktopZoomPercent = parseInt(localStorage.getItem('chr_xi_desktop_zoom')) || 100;
+        let isLandscapeFullscreen = false;
+
+        const MIN_ZOOM = 80;
+        const MAX_ZOOM = 140;
+        const ZOOM_STEP = 10;
+
+        window.onload = function() {
+            desktopZoomPercent = clampZoom(desktopZoomPercent);
+            applyDesktopZoom(false);
+            updateHeaderBadge();
+            syncFullscreenIcon();
+            renderView();
+            lucide.createIcons();
+            registerDesktopZoomShortcuts();
+        };
+
+        // ==========================================
+        // 4B. DESKTOP ZOOM CONTROLS & SHORTCUTS
+        // ==========================================
+        function clampZoom(val) {
+            const parsed = Number.isFinite(val) ? val : 100;
+            return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, parsed));
+        }
+
+        function applyDesktopZoom(showNotification = true) {
+            const shell = document.getElementById('app-shell');
+            const levelBtn = document.getElementById('zoom-level-btn');
+            const zoomOutBtn = document.getElementById('zoom-out-btn');
+            const zoomInBtn = document.getElementById('zoom-in-btn');
+
+            if (shell) {
+                if (window.innerWidth >= 640 && !isLandscapeFullscreen && desktopZoomPercent !== 100) {
+                    const scale = desktopZoomPercent / 100;
+                    shell.style.transform = `scale(${scale})`;
+                } else {
+                    shell.style.transform = '';
+                }
+            }
+
+            if (levelBtn) {
+                levelBtn.textContent = `${desktopZoomPercent}%`;
+                if (desktopZoomPercent !== 100) {
+                    levelBtn.classList.add('text-brand-400');
+                } else {
+                    levelBtn.classList.remove('text-brand-400');
+                }
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.disabled = desktopZoomPercent <= MIN_ZOOM;
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.disabled = desktopZoomPercent >= MAX_ZOOM;
+            }
+
+            try {
+                localStorage.setItem('chr_xi_desktop_zoom', desktopZoomPercent.toString());
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+
+            if (showNotification) {
+                showToast(`მასშტაბი: ${desktopZoomPercent}%`);
+            }
+        }
+
+        function zoomInDesktop() {
+            if (desktopZoomPercent >= MAX_ZOOM) {
+                showToast(`მაქსიმალური მასშტაბია ${MAX_ZOOM}%`);
+                return;
+            }
+            desktopZoomPercent = clampZoom(desktopZoomPercent + ZOOM_STEP);
+            applyDesktopZoom(true);
+        }
+
+        function zoomOutDesktop() {
+            if (desktopZoomPercent <= MIN_ZOOM) {
+                showToast(`მინიმალური მასშტაბია ${MIN_ZOOM}%`);
+                return;
+            }
+            desktopZoomPercent = clampZoom(desktopZoomPercent - ZOOM_STEP);
+            applyDesktopZoom(true);
+        }
+
+        function resetZoomDesktop() {
+            desktopZoomPercent = 100;
+            applyDesktopZoom(true);
+        }
+
+        function registerDesktopZoomShortcuts() {
+            window.addEventListener('resize', function() {
+                applyDesktopZoom(false);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && isPhotoLightboxOpen()) {
+                    e.preventDefault();
+                    closePhotoLightbox();
+                    return;
+                }
+
+                if (window.innerWidth < 640) return;
+
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                const isTyping = activeTag === 'input' || activeTag === 'textarea' || (document.activeElement && document.activeElement.isContentEditable);
+                if (isTyping) return;
+
+                const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
+                if (!hasModifier) return;
+
+                if (e.key === '+' || e.key === '=') {
+                    e.preventDefault();
+                    zoomInDesktop();
+                } else if (e.key === '-' || e.key === '_') {
+                    e.preventDefault();
+                    zoomOutDesktop();
+                } else if (e.key === '0') {
+                    e.preventDefault();
+                    resetZoomDesktop();
+                }
+            });
+        }
+
+        function toggleLandscapeFullscreen() {
+            isLandscapeFullscreen = !isLandscapeFullscreen;
+            document.body.classList.toggle('landscape-fullscreen', isLandscapeFullscreen);
+            applyDesktopZoom(false);
+
+            try {
+                if (isLandscapeFullscreen && document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else if (!isLandscapeFullscreen && document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (err) {
+                // Fallback class mode works seamlessly across mobile webviews
+            }
+
+            syncFullscreenIcon();
+            lucide.createIcons();
+            showToast(isLandscapeFullscreen ? 'სრული ეკრანის რეჟიმი ჩაირთო' : 'სტანდარტული ხედი აღდგა');
+        }
+
+        function syncFullscreenIcon() {
+            const iconEl = document.getElementById('fullscreen-icon');
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', isLandscapeFullscreen ? 'minimize-2' : 'maximize-2');
+            }
+        }
+
+        function updateHeaderBadge() {
+            const badge = document.getElementById('header-score-badge');
+            if (badge) {
+                badge.textContent = `${bestQuizScore}/20`;
+            }
+        }
+
+        // ==========================================
+        // 5. NAVIGATION & VIEW ROUTER
+        // ==========================================
+        function switchTab(tab) {
+            currentTab = tab;
+            ['groups', 'dialogue', 'quiz', 'stats'].forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = "flex flex-col items-center space-y-1 text-brand-500 transition-colors px-2.5 py-1 rounded-xl bg-brand-500/10";
+                } else {
+                    btn.className = "flex flex-col items-center space-y-1 text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded-xl";
+                }
+            });
+            renderView();
+        }
+
+        function renderView() {
+            const viewport = document.getElementById('main-viewport');
+            if (!viewport) return;
+            viewport.innerHTML = '';
+
+            if (currentTab === 'groups') {
+                viewport.innerHTML = renderGroupsView();
+            } else if (currentTab === 'dialogue') {
+                viewport.innerHTML = renderDialogueView();
+            } else if (currentTab === 'quiz') {
+                viewport.innerHTML = renderQuizView();
+            } else if (currentTab === 'stats') {
+                viewport.innerHTML = renderStatsView();
+            }
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. VIEW 1: CONFERENCE GROUPS (ჯგუფები - WITH PHOTOS)
+        // ==========================================
+        function renderGroupsView() {
+            return `
+                <div class="space-y-4 animate-view">
+                    <!-- Hero Intro Banner -->
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950/40 border border-slate-800 rounded-2xl p-4 space-y-3 relative overflow-hidden">
+                        ${renderPhotoWithFallback({
+                            primarySrc: commonsUrl('File:Svetitskhoveli_Cathedral_Mtskheta.jpg'),
+                            fallbackSrc: commonsUrl('File:Gelati_monastery.jpg'),
+                            alt: 'ქრისტიანობა XI ს-ში და დღეს',
+                            badgeText: 'XI საუკუნე და დღეს',
+                            captionText: 'ქრისტიანული მემკვიდრეობა, ისტორიული ეკლესიები და დიალოგის კულტურა',
+                            iconName: 'landmark',
+                            heightClass: 'h-36',
+                            roundedClass: 'rounded-xl'
+                        })}
+
+                        <div class="flex items-center space-x-2 text-brand-400">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span class="text-[11px] font-bold uppercase tracking-wider">საკლასო მინი-კონფერენცია</span>
+                        </div>
+                        <h2 class="text-sm font-bold text-white leading-snug">„ქრისტიანობა XI ს-ში და დღეს“</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            მოამზადე პრეზენტაცია შენი ჯგუფისთვის: რომის ეკლესია, ბიზანტიის (საბერძნეთის) ეკლესია, საქართველოს ეკლესია და სხვა მართლმადიდებელი ეკლესიები.
+                        </p>
+                        <div class="pt-1 flex items-center space-x-2">
+                            <button type="button" onclick="switchTab('dialogue')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20 flex items-center space-x-1.5">
+                                <span>დიალოგის თემები</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="switchTab('quiz')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-3.5 py-2 rounded-xl text-xs border border-slate-700 transition-colors">
+                                ტესტი (20)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section Title -->
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-bold text-white">კვლევითი ჯგუფები</span>
+                        <span class="text-[10px] text-brand-400 font-semibold">მომზადებული: ${preparedGroups.length}/${conferenceGroupsData.length}</span>
+                    </div>
+
+                    <!-- Accordion Cards for Groups -->
+                    <div class="space-y-3">
+                        ${conferenceGroupsData.map(grp => {
+                            const isExpanded = expandedGroupId === grp.id;
+                            const isPrepared = preparedGroups.includes(grp.id);
+                            return `
+                                <div class="bg-slate-900 border ${isExpanded ? 'border-brand-500/50' : 'border-slate-800'} rounded-2xl overflow-hidden transition-all">
+                                    <button type="button" onclick="toggleGroup('${grp.id}')" class="w-full p-4 text-left flex items-start justify-between space-x-3">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="w-9 h-9 rounded-xl ${isExpanded ? 'bg-brand-600 text-white' : 'bg-slate-800 text-brand-400'} flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors">
+                                                <i data-lucide="${grp.icon}" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center flex-wrap gap-1.5">
+                                                    <span class="text-[10px] font-bold text-brand-400 uppercase tracking-wider">${grp.groupLabel}</span>
+                                                    ${isPrepared ? `<span class="bg-emerald-500/15 text-emerald-400 text-[9px] font-bold px-2 py-0.5 rounded-full">მომზადებული</span>` : ''}
+                                                </div>
+                                                <h3 class="text-sm font-bold text-white mt-0.5 leading-snug">${grp.title}</h3>
+                                                <p class="text-[11px] text-slate-400 mt-0.5">${grp.subtitle}</p>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-1"></i>
+                                    </button>
+
+                                    ${isExpanded ? `
+                                        <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-3 bg-slate-950/40">
+                                            ${renderPhotoWithFallback({
+                                                primarySrc: grp.photoUrl,
+                                                fallbackSrc: grp.photoFallback,
+                                                alt: grp.title,
+                                                badgeText: grp.groupLabel,
+                                                captionText: grp.photoCaption,
+                                                iconName: grp.icon,
+                                                heightClass: 'h-40',
+                                                roundedClass: 'rounded-xl'
+                                            })}
+
+                                            <p class="text-xs text-slate-300 leading-relaxed">${grp.summary}</p>
+
+                                            <div class="space-y-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                                <span class="text-[10px] font-bold text-brand-400 uppercase tracking-wider block">XI საუკუნის კონტექსტი:</span>
+                                                <ul class="space-y-1.5">
+                                                    ${grp.xiCenturyHighlights.map(item => `
+                                                        <li class="flex items-start space-x-2 text-[11px] text-slate-200 leading-relaxed">
+                                                            <i data-lucide="check" class="w-3.5 h-3.5 text-brand-500 flex-shrink-0 mt-0.5"></i>
+                                                            <span>${item}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+
+                                            <div class="space-y-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                                <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">დღევანდელობა და ურთიერთობები:</span>
+                                                <ul class="space-y-1.5">
+                                                    ${grp.modernHighlights.map(item => `
+                                                        <li class="flex items-start space-x-2 text-[11px] text-slate-200 leading-relaxed">
+                                                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                                                            <span>${item}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+
+                                            <button type="button" onclick="openGroupModal('${grp.id}')" class="w-full bg-slate-800 hover:bg-slate-700 text-brand-400 font-semibold py-2.5 rounded-xl text-xs border border-slate-700 transition-colors flex items-center justify-center space-x-1.5">
+                                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                                <span>სრული გეგმის ნახვა და მონიშვნა</span>
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleGroup(id) {
+            expandedGroupId = expandedGroupId === id ? null : id;
+            renderView();
+        }
+
+        function openGroupModal(id) {
+            const grp = conferenceGroupsData.find(g => g.id === id);
+            if (!grp) return;
+
+            const isPrepared = preparedGroups.includes(grp.id);
+
+            document.getElementById('modal-badge').textContent = `${grp.groupLabel} • ${grp.category}`;
+            document.getElementById('modal-title').textContent = grp.title;
+            document.getElementById('modal-icon-box').innerHTML = `<i data-lucide="${grp.icon}" class="w-4 h-4"></i>`;
+
+            const paragraphs = grp.fullText.split('\n\n').map(p => `<p class="text-xs text-slate-300 leading-relaxed">${p}</p>`).join('');
+            document.getElementById('modal-body').innerHTML = `
+                ${renderPhotoWithFallback({
+                    primarySrc: grp.photoUrl,
+                    fallbackSrc: grp.photoFallback,
+                    alt: grp.title,
+                    badgeText: grp.groupLabel,
+                    captionText: grp.photoCaption,
+                    iconName: grp.icon,
+                    heightClass: 'h-48',
+                    roundedClass: 'rounded-2xl'
+                })}
+                ${paragraphs}
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                    <h4 class="text-[11px] font-bold text-brand-400 uppercase">საპრეზენტაციო აქცენტები</h4>
+                    <ul class="space-y-1.5">
+                        ${[...grp.xiCenturyHighlights, ...grp.modernHighlights].map(h => `
+                            <li class="flex items-start space-x-2 text-[11px] text-slate-300">
+                                <span class="text-brand-500 font-bold">•</span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('modal-footer').innerHTML = `
+                <button type="button" onclick="togglePreparedGroup('${grp.id}')" class="w-full ${isPrepared ? 'bg-slate-800 text-brand-400 border border-brand-500/30' : 'bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-500/20'} font-bold py-3 rounded-xl text-xs transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="${isPrepared ? 'check-circle-2' : 'bookmark-check'}" class="w-4 h-4"></i>
+                    <span>${isPrepared ? 'მონიშნულია მომზადებულად' : 'მომზადებულად მონიშვნა'}</span>
+                </button>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function togglePreparedGroup(id) {
+            const idx = preparedGroups.indexOf(id);
+            if (idx === -1) {
+                preparedGroups.push(id);
+                showToast('ჯგუფის თემა მოინიშნა მომზადებულად!');
+            } else {
+                preparedGroups.splice(idx, 1);
+                showToast('მომზადებულის სტატუსი მოიხსნა.');
+            }
+            localStorage.setItem('chr_xi_prepared_groups', JSON.stringify(preparedGroups));
+            openGroupModal(id);
+            if (currentTab === 'groups' || currentTab === 'stats') renderView();
+        }
+
+        // ==========================================
+        // 7. VIEW 2: CLASSROOM DIALOGUE (დიალოგი - WITH PHOTOS)
+        // ==========================================
+        function renderDialogueView() {
+            return `
+                <div class="space-y-4 animate-view">
+                    <!-- Dialogue Header Card -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        ${renderPhotoWithFallback({
+                            primarySrc: commonsUrl('File:Hagia_Sophia_-_Interior_with_the_main_dome.jpg'),
+                            fallbackSrc: commonsUrl('File:Bagrati_Cathedral.jpg'),
+                            alt: 'რელიგიური შემწყნარებლობა და დიალოგი',
+                            badgeText: 'დისკუსია კლასში',
+                            captionText: 'ურთიერთპატივისცემა, სინდისის თავისუფლება და მშვიდობიანი თანაცხოვრება',
+                            iconName: 'message-circle-heart',
+                            heightClass: 'h-36',
+                            roundedClass: 'rounded-xl'
+                        })}
+
+                        <div class="flex items-center space-x-2 text-brand-400">
+                            <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                            <span class="text-[11px] font-bold uppercase tracking-wider">დიალოგი პრეზენტაციების შემდეგ</span>
+                        </div>
+                        <h2 class="text-sm font-bold text-white leading-snug">რელიგიური შემწყნარებლობა და სამოქალაქო პასუხისმგებლობა</h2>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            კლასში დისკუსიის ძირითადი მიმართულებები: ურთიერთდამოკიდებულება სხვადასხვა აღმსარებლობის ადამიანებს შორის და რელიგიური შუღლის გაღვივების დაუშვებლობა პოლიტიკოსების მხრიდან.
+                        </p>
+                    </div>
+
+                    <!-- Dialogue Topics -->
+                    <div class="space-y-3">
+                        ${dialogueTopicsData.map(topic => {
+                            const isExpanded = expandedDialogueId === topic.id;
+                            return `
+                                <div class="bg-slate-900 border ${isExpanded ? 'border-brand-500/50' : 'border-slate-800'} rounded-2xl overflow-hidden transition-all">
+                                    <button type="button" onclick="toggleDialogue('${topic.id}')" class="w-full p-4 text-left flex items-start justify-between space-x-3">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="w-9 h-9 rounded-xl ${isExpanded ? 'bg-brand-600 text-white' : 'bg-slate-800 text-brand-400'} flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors">
+                                                <i data-lucide="${topic.icon}" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <span class="text-[10px] font-bold text-brand-400 uppercase tracking-wider">${topic.tag}</span>
+                                                <h3 class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">${topic.title}</h3>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400 flex-shrink-0 mt-1"></i>
+                                    </button>
+
+                                    ${isExpanded ? `
+                                        <div class="px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-3 bg-slate-950/40">
+                                            ${renderPhotoWithFallback({
+                                                primarySrc: topic.photoUrl,
+                                                fallbackSrc: topic.photoFallback,
+                                                alt: topic.title,
+                                                badgeText: topic.tag,
+                                                captionText: topic.photoCaption,
+                                                iconName: topic.icon,
+                                                heightClass: 'h-40',
+                                                roundedClass: 'rounded-xl'
+                                            })}
+
+                                            <div class="space-y-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                                <span class="text-[10px] font-bold text-brand-400 uppercase tracking-wider block">ძირითადი არგუმენტები:</span>
+                                                <ul class="space-y-1.5">
+                                                    ${topic.keyArguments.map(arg => `
+                                                        <li class="flex items-start space-x-2 text-[11px] text-slate-200 leading-relaxed">
+                                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-500 flex-shrink-0 mt-0.5"></i>
+                                                            <span>${arg}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+
+                                            <div class="space-y-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                                <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">სადისკუსიო კითხვები კლასისთვის:</span>
+                                                <ul class="space-y-1.5">
+                                                    ${topic.discussionPrompts.map(pr => `
+                                                        <li class="flex items-start space-x-2 text-[11px] text-slate-300 leading-relaxed">
+                                                            <span class="text-emerald-400 font-bold">?</span>
+                                                            <span>${pr}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+
+                                            <button type="button" onclick="openDialogueModal('${topic.id}')" class="w-full bg-slate-800 hover:bg-slate-700 text-brand-400 font-semibold py-2.5 rounded-xl text-xs border border-slate-700 transition-colors flex items-center justify-center space-x-1.5">
+                                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                                <span>სრულად ნახვა</span>
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleDialogue(id) {
+            expandedDialogueId = expandedDialogueId === id ? null : id;
+            renderView();
+        }
+
+        function openDialogueModal(id) {
+            const topic = dialogueTopicsData.find(t => t.id === id);
+            if (!topic) return;
+
+            document.getElementById('modal-badge').textContent = topic.tag;
+            document.getElementById('modal-title').textContent = topic.title;
+            document.getElementById('modal-icon-box').innerHTML = `<i data-lucide="${topic.icon}" class="w-4 h-4"></i>`;
+
+            document.getElementById('modal-body').innerHTML = `
+                ${renderPhotoWithFallback({
+                    primarySrc: topic.photoUrl,
+                    fallbackSrc: topic.photoFallback,
+                    alt: topic.title,
+                    badgeText: topic.tag,
+                    captionText: topic.photoCaption,
+                    iconName: topic.icon,
+                    heightClass: 'h-48',
+                    roundedClass: 'rounded-2xl'
+                })}
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                    <h4 class="text-[11px] font-bold text-brand-400 uppercase tracking-wider">მთავარი თეზისები</h4>
+                    <ul class="space-y-2">
+                        ${topic.keyArguments.map(arg => `
+                            <li class="flex items-start space-x-2 text-[11px] text-slate-200 leading-relaxed">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-500 flex-shrink-0 mt-0.5"></i>
+                                <span>${arg}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+                    <h4 class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">კითხვები მსჯელობისთვის</h4>
+                    <ul class="space-y-2">
+                        ${topic.discussionPrompts.map(pr => `
+                            <li class="flex items-start space-x-2 text-[11px] text-slate-300 leading-relaxed">
+                                <span class="text-emerald-400 font-bold">•</span>
+                                <span>${pr}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('modal-footer').innerHTML = `
+                <button type="button" onclick="closeDetailModal()" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-2.5 rounded-xl text-xs transition-colors">
+                    დახურვა
+                </button>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 8. VIEW 3: 20-QUESTION QUIZ (ქვიზი 20)
+        // ==========================================
+        function renderQuizView() {
+            if (isQuizFinished) {
+                const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+                let rankTitle = "დამწყები მკვლევარი";
+                let rankMessage = "კარგი დასაწყისია! გადახედე ჯგუფებისა და დიალოგის თემებს და სცადე თავიდან.";
+                if (quizScore >= 17) {
+                    rankTitle = "კონფერენციის გამორჩეული მონაწილე";
+                    rankMessage = "შესანიშნავი შედეგია! კარგად ფლობ როგორც XI საუკუნის კონტექსტს, ისე დიალოგის თემებს.";
+                } else if (quizScore >= 12) {
+                    rankTitle = "დამაჯერებელი მომხსენებელი";
+                    rankMessage = "ძალიან კარგი შედეგია! ცოტაც და მაქსიმალურ ქულას მიაღწევ.";
+                }
+
+                return `
+                    <div class="space-y-4 animate-view">
+                        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 text-center space-y-4">
+                            ${renderPhotoWithFallback({
+                                primarySrc: commonsUrl('File:Gelati_monastery.jpg'),
+                                fallbackSrc: commonsUrl('File:Svetitskhoveli_Cathedral_Mtskheta.jpg'),
+                                alt: 'ქვიზის შედეგები — ქრისტიანობა XI ს-ში და დღეს',
+                                badgeText: `${quizScore}/20 ქულა`,
+                                captionText: 'გელათის აკადემიისა და განათლების ტრადიცია',
+                                iconName: 'trophy',
+                                heightClass: 'h-36',
+                                roundedClass: 'rounded-2xl'
+                            })}
+
+                            <div class="w-14 h-14 bg-gradient-to-tr from-brand-600 to-emerald-400 rounded-2xl mx-auto flex items-center justify-center text-slate-950 shadow-xl shadow-brand-500/20">
+                                <i data-lucide="trophy" class="w-7 h-7"></i>
+                            </div>
+
+                            <div class="space-y-1">
+                                <span class="text-[11px] font-bold text-brand-400 uppercase tracking-wider">ტესტი დასრულებულია</span>
+                                <h2 class="text-lg font-extrabold text-white">${rankTitle}</h2>
+                                <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">${rankMessage}</p>
+                            </div>
+
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 grid grid-cols-3 gap-2">
+                                <div>
+                                    <span class="text-[10px] text-slate-500 block">მიმდინარე</span>
+                                    <span class="text-base font-extrabold text-white">${quizScore}/20</span>
+                                </div>
+                                <div class="border-x border-slate-800">
+                                    <span class="text-[10px] text-slate-500 block">სიზუსტე</span>
+                                    <span class="text-base font-extrabold text-brand-400">${percentage}%</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-500 block">საუკეთესო</span>
+                                    <span class="text-base font-extrabold text-emerald-400">${bestQuizScore}/20</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 space-y-2.5">
+                                <button type="button" onclick="restartQuiz()" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    <span>ქვიზის თავიდან დაწყება</span>
+                                </button>
+                                <button type="button" onclick="switchTab('stats')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-xs border border-slate-700 transition-colors">
+                                    სტატისტიკის ნახვა
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const currentQ = quizQuestions[quizIndex];
+            const progressPercent = ((quizIndex + 1) / quizQuestions.length) * 100;
+            const hasAnswered = selectedOptionIndex !== null;
+
+            return `
+                <div class="space-y-4 animate-view">
+                    <!-- Top Quiz Progress Bar with Photo -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                        ${renderPhotoWithFallback({
+                            primarySrc: commonsUrl("File:St._Peter's_Basilica.jpg"),
+                            fallbackSrc: commonsUrl('File:Hagia_Sophia_-_Interior_with_the_main_dome.jpg'),
+                            alt: 'ინტერაქტიული ქვიზი — ქრისტიანობა XI ს-ში და დღეს',
+                            badgeText: `კითხვა ${quizIndex + 1}/${quizQuestions.length}`,
+                            captionText: 'შეამოწმე ცოდნა XI საუკუნის ეკლესიებისა და დიალოგის თემებზე',
+                            iconName: 'help-circle',
+                            heightClass: 'h-28',
+                            roundedClass: 'rounded-xl'
+                        })}
+
+                        <div class="flex items-center justify-between text-xs pt-0.5">
+                            <span class="font-bold text-white flex items-center gap-1.5">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-brand-500"></i>
+                                კითხვა <span class="text-brand-400">${quizIndex + 1}</span> / ${quizQuestions.length}
+                            </span>
+                            <span class="bg-brand-500/10 text-brand-400 font-bold px-2.5 py-0.5 rounded-full text-[11px]">
+                                ქულა: ${quizScore}
+                            </span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-brand-600 to-emerald-400 h-full rounded-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+                        <h3 class="text-sm font-bold text-white leading-relaxed">${currentQ.q}</h3>
+
+                        <!-- Answer Options -->
+                        <div class="space-y-2.5">
+                            ${currentQ.options.map((opt, idx) => {
+                                let btnStyle = "bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-700";
+                                let iconHtml = `<span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 text-[11px] font-bold flex items-center justify-center flex-shrink-0">${['ა', 'ბ', 'გ', 'დ'][idx]}</span>`;
+
+                                if (hasAnswered) {
+                                    if (idx === currentQ.correct) {
+                                        btnStyle = "bg-emerald-500/15 border-emerald-500 text-white";
+                                        iconHtml = `<span class="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>`;
+                                    } else if (idx === selectedOptionIndex) {
+                                        btnStyle = "bg-red-500/15 border-red-500 text-red-200";
+                                        iconHtml = `<span class="w-6 h-6 rounded-lg bg-red-500 text-white flex items-center justify-center flex-shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>`;
+                                    } else {
+                                        btnStyle = "bg-slate-950/60 border-slate-800/60 text-slate-500";
+                                    }
+                                }
+
+                                return `
+                                    <button type="button" onclick="selectQuizOption(${idx})" ${hasAnswered ? 'disabled' : ''} class="w-full p-3 rounded-xl border text-left text-xs font-medium transition-all flex items-center space-x-3 ${btnStyle}">
+                                        ${iconHtml}
+                                        <span class="leading-snug">${opt}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Explanation Box after answering -->
+                        ${hasAnswered ? `
+                            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5 animate-view">
+                                <div class="flex items-center space-x-1.5 text-[11px] font-bold ${selectedOptionIndex === currentQ.correct ? 'text-emerald-400' : 'text-amber-400'}">
+                                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                                    <span>${selectedOptionIndex === currentQ.correct ? 'სწორია!' : 'განმარტება:'}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 leading-relaxed">${currentQ.explanation}</p>
+                            </div>
+
+                            <button type="button" onclick="nextQuizQuestion()" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                                <span>${quizIndex + 1 === quizQuestions.length ? 'შედეგის ნახვა' : 'შემდეგი კითხვა'}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (selectedOptionIndex !== null) return;
+            selectedOptionIndex = idx;
+            if (idx === quizQuestions[quizIndex].correct) {
+                quizScore++;
+            }
+            renderView();
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex + 1 < quizQuestions.length) {
+                quizIndex++;
+                selectedOptionIndex = null;
+            } else {
+                isQuizFinished = true;
+                quizzesCompletedCount++;
+                localStorage.setItem('chr_xi_quizzes_done', quizzesCompletedCount.toString());
+
+                if (quizScore > bestQuizScore) {
+                    bestQuizScore = quizScore;
+                    localStorage.setItem('chr_xi_best_score', bestQuizScore.toString());
+                    updateHeaderBadge();
+                    showToast(`ახალი რეკორდი: ${bestQuizScore}/20 ქულა!`);
+                }
+            }
+            renderView();
+        }
+
+        function restartQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            selectedOptionIndex = null;
+            isQuizFinished = false;
+            renderView();
+        }
+
+        // ==========================================
+        // 9. VIEW 4: PROFILE / STATS (სტატისტიკა)
+        // ==========================================
+        function renderStatsView() {
+            const totalGroups = conferenceGroupsData.length;
+            const preparedCount = preparedGroups.length;
+            const preparedPercent = Math.round((preparedCount / totalGroups) * 100);
+            const quizPercent = Math.round((bestQuizScore / 20) * 100);
+
+            let rank = "კონფერენციის მონაწილე";
+            let rankBadgeIcon = "compass";
+            if (bestQuizScore >= 17 && preparedCount >= 3) {
+                rank = "მკვლევარი და დიალოგის ლიდერი";
+                rankBadgeIcon = "crown";
+            } else if (bestQuizScore >= 10 || preparedCount >= 2) {
+                rank = "აქტიური მომხსენებელი";
+                rankBadgeIcon = "shield-check";
+            }
+
+            return `
+                <div class="space-y-4 animate-view">
+                    <!-- User Rank Card with Photo -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center space-y-3">
+                        ${renderPhotoWithFallback({
+                            primarySrc: commonsUrl('File:Bagrati_Cathedral.jpg'),
+                            fallbackSrc: commonsUrl('File:Svetitskhoveli_Cathedral_Mtskheta.jpg'),
+                            alt: 'მონაწილის პროფილი — ქრისტიანობა XI ს-ში და დღეს',
+                            badgeText: `${preparedCount}/${totalGroups} ჯგუფი`,
+                            captionText: 'მინი-კონფერენციისა და ტესტის პირადი პროგრესი',
+                            iconName: 'award',
+                            heightClass: 'h-32',
+                            roundedClass: 'rounded-xl'
+                        })}
+
+                        <div class="w-14 h-14 bg-gradient-to-tr from-brand-600 to-emerald-400 rounded-full mx-auto flex items-center justify-center text-slate-950 font-extrabold shadow-xl shadow-brand-500/20">
+                            <i data-lucide="${rankBadgeIcon}" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-bold text-white">${rank}</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">„ქრისტიანობა XI ს-ში და დღეს“</p>
+                        </div>
+                        <div class="inline-flex items-center space-x-1.5 bg-brand-500/10 text-brand-400 text-xs font-semibold px-3 py-1 rounded-full border border-brand-500/20">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                            <span>საუკეთესო ქვიზი: ${bestQuizScore} / 20</span>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span class="text-[11px] font-medium">ჯგუფები</span>
+                                <i data-lucide="users" class="w-4 h-4 text-brand-500"></i>
+                            </div>
+                            <div class="text-lg font-extrabold text-white">${preparedCount} <span class="text-xs font-normal text-slate-500">/ ${totalGroups}</span></div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-brand-500 h-full rounded-full" style="width: ${preparedPercent}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span class="text-[11px] font-medium">ქვიზის რეკორდი</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <div class="text-lg font-extrabold text-white">${bestQuizScore} <span class="text-xs font-normal text-slate-500">/ 20</span></div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-emerald-400 h-full rounded-full" style="width: ${quizPercent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prepared Groups Checklist -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold text-white uppercase tracking-wider">ჯგუფების მზადყოფნა</h3>
+                            <span class="text-[11px] text-brand-400 font-semibold">${preparedPercent}%</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${conferenceGroupsData.map(grp => {
+                                const done = preparedGroups.includes(grp.id);
+                                return `
+                                    <button type="button" onclick="openGroupModal('${grp.id}')" class="text-[11px] px-2.5 py-1 rounded-xl border transition-colors flex items-center space-x-1 ${done ? 'bg-brand-500/15 text-brand-400 border-brand-500/30 font-semibold' : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'}">
+                                        <i data-lucide="${done ? 'check' : 'circle'}" class="w-3 h-3"></i>
+                                        <span>${grp.groupLabel}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Summary Table & Reset Action -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between text-xs text-slate-300 py-1 border-b border-slate-800">
+                            <span>დასრულებული ქვიზები</span>
+                            <span class="font-bold text-white">${quizzesCompletedCount}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-300 py-1">
+                            <span>კითხვების ბაზა</span>
+                            <span class="font-bold text-brand-400">20 კითხვა</span>
+                        </div>
+
+                        <button type="button" onclick="openResetModal()" class="w-full mt-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 font-semibold py-2.5 rounded-xl text-xs border border-red-500/20 transition-colors flex items-center justify-center space-x-1.5">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>პროგრესის გასუფთავება</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            preparedGroups = [];
+            bestQuizScore = 0;
+            quizzesCompletedCount = 0;
+            localStorage.removeItem('chr_xi_prepared_groups');
+            localStorage.removeItem('chr_xi_best_score');
+            localStorage.removeItem('chr_xi_quizzes_done');
+            restartQuiz();
+            updateHeaderBadge();
+            closeResetModal();
+            showToast('ყველა პროგრესი გასუფთავდა.');
+            switchTab('stats');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
